@@ -1016,9 +1016,12 @@
       <h2>⚡ 課堂快速加扣點管理</h2>
       <div class="titles-top-bar">
         <div style="font-size: 13px; color: var(--text-muted);">
-          老師可直接點擊按鈕為各座號學生快速加減點數，系統將即時發送至雲端點數資料庫！
+          老師可點擊按鈕調整點數（暫存於本地），確認無誤後點擊「儲存點數變更」才會統一回傳至雲端後台！
         </div>
-        <button onclick="fetchPointsBalance()" style="background-color: #3b82f6; font-size: 13px; padding: 6px 14px;">🔄 重新整理點數</button>
+        <div style="display: flex; gap: 8px;">
+          <button onclick="savePointsChanges()" style="background-color: #10b981; font-size: 13px; padding: 6px 14px; font-weight: 700;">💾 儲存點數變更</button>
+          <button onclick="fetchPointsBalance()" style="background-color: #3b82f6; font-size: 13px; padding: 6px 14px;">🔄 重新整理點數</button>
+        </div>
       </div>
       <div class="points-grid" id="pointsGridContainer"></div>
     </div>
@@ -1093,6 +1096,8 @@
       pointsData: {},
       titles: {} 
     };
+
+    let pendingPointDeltas = {}; // 暫存本地修改的點數變動
 
     let isSaving = false;
     let pendingSave = false;
@@ -1172,7 +1177,13 @@
               normalized[formatSeatNum(key)] = data[key];
             }
           }
-          state.pointsData = normalized;
+          // 合併時保留尚未儲存的本地暫存變動
+          for (let i = 1; i <= totalStudents; i++) {
+            const sNum = formatSeatNum(i);
+            const baseVal = normalized[sNum] !== undefined ? Number(normalized[sNum]) : 0;
+            const delta = pendingPointDeltas[sNum] || 0;
+            state.pointsData[sNum] = baseVal + delta;
+          }
           render();
         })
         .catch(err => {
@@ -1181,29 +1192,43 @@
     }
 
     function adjustStudentPoints(seatNum, delta) {
+      const current = state.pointsData[seatNum] !== undefined ? Number(state.pointsData[seatNum]) : 0;
+      state.pointsData[seatNum] = current + delta;
+      
+      // 記錄到本地暫存變動中，不立即發送網路請求
+      pendingPointDeltas[seatNum] = (pendingPointDeltas[seatNum] || 0) + delta;
+      render();
+    }
+
+    function savePointsChanges() {
       if (!GAS_URL || GAS_URL.includes("請填入")) {
         alert("尚未設定點數系統後端網址！");
         return;
       }
 
-      const current = state.pointsData[seatNum] !== undefined ? Number(state.pointsData[seatNum]) : 0;
-      state.pointsData[seatNum] = current + delta;
-      render();
+      const keys = Object.keys(pendingPointDeltas);
+      if (keys.length === 0) {
+        alert("目前沒有需要儲存的點數變更。");
+        return;
+      }
 
-      fetch(`${GAS_URL}?action=addPoints&student=${seatNum}&delta=${delta}`)
-        .then(res => res.json())
-        .then(resData => {
-          if (resData && resData.newBalance !== undefined) {
-            state.pointsData[seatNum] = resData.newBalance;
-          } else {
-            fetchPointsBalance(); 
-          }
-          render();
-        })
-        .catch(err => {
-          console.error("更新點數失敗", err);
-          fetchPointsBalance();
-        });
+      let promises = keys.map(seatNum => {
+        const delta = pendingPointDeltas[seatNum];
+        return fetch(`${GAS_URL}?action=addPoints&student=${seatNum}&delta=${delta}`)
+          .then(res => res.json())
+          .catch(err => {
+            console.error(`更新座號 ${seatNum} 點數失敗`, err);
+          });
+      });
+
+      Promise.all(promises).then(() => {
+        pendingPointDeltas = {}; // 清空暫存
+        alert("✅ 所有點數變更已成功儲存至後台！");
+        fetchPointsBalance();
+      }).catch(err => {
+        console.error("儲存點數發生錯誤", err);
+        alert("❌ 部分點數儲存失敗，請檢查網路。");
+      });
     }
 
     function loadTitlesData() {
