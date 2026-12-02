@@ -411,7 +411,7 @@
       color: #1e293b;
     }
 
-    /* ================= 頭銜與酷炫外框樣式庫 ================= */
+    /* ================= 頭銜與酷炫外框樣式庫 (已包含所有特效與普通造型) ================= */
     .badge-title {
       font-size: clamp(15px, 2.6vh, 28px) !important;
       padding: 2px 16px;
@@ -426,220 +426,149 @@
       text-align: center;
     }
 
-   /* 👑 狀元（第一名・帝王紫金皇冠與閃耀流金動態外框） */
-@keyframes zhuangyuanGlow {
-  0%, 100% {
-    box-shadow: 
-      0 0 15px #f59e0b,
-      0 0 30px rgba(251, 191, 36, 0.9),
-      0 0 45px rgba(245, 158, 11, 0.6),
-      inset 0 0 18px rgba(254, 240, 138, 0.8);
-    border-color: #fef08a;
-  }
-  50% {
-    box-shadow: 
-      0 0 25px #fbbf24,
-      0 0 50px rgba(245, 158, 11, 1),
-      0 0 70px rgba(251, 191, 36, 0.8),
-      inset 0 0 25px rgba(255, 255, 255, 0.9);
-    border-color: #ffffff;
-  }
-}
+    @keyframes zhuangyuanGlow {
+      0%, 100% { box-shadow: 0 0 15px #f59e0b, 0 0 30px rgba(251, 191, 36, 0.9), 0 0 45px rgba(245, 158, 11, 0.6), inset 0 0 18px rgba(254, 240, 138, 0.8); border-color: #fef08a; }
+      50% { box-shadow: 0 0 25px #fbbf24, 0 0 50px rgba(245, 158, 11, 1), 0 0 70px rgba(251, 191, 36, 0.8), inset 0 0 25px rgba(255, 255, 255, 0.9); border-color: #ffffff; }
+    }
+    @keyframes crownCrownFloat {
+      0%, 100% { transform: translateY(-50%) rotate(-15deg) scale(1); }
+      50% { transform: translateY(-60%) rotate(-10deg) scale(1.12); }
+    }
+    .badge-style-zhuangyuan {
+      background: linear-gradient(135deg, #0f051d 0%, #3b0764 40%, #78350f 75%, #b45309 100%) !important;
+      color: #ffffff !important;
+      border-radius: 12px;
+      border: 3.5px solid #fef08a;
+      animation: zhuangyuanGlow 2.5s infinite alternate ease-in-out;
+      position: relative;
+      overflow: visible !important;
+    }
+    .badge-style-zhuangyuan::before {
+      content: "🥇";
+      position: absolute;
+      left: -28px;
+      top: -20%;
+      font-size: 30px;
+      animation: crownCrownFloat 3s infinite alternate ease-in-out;
+      filter: drop-shadow(0 0 6px #ffffff) drop-shadow(0 0 12px #fbbf24) drop-shadow(0 0 20px #f59e0b);
+      z-index: 5;
+    }
+    .badge-style-zhuangyuan::after {
+      content: "👑";
+      position: absolute;
+      right: -28px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 22px;
+      letter-spacing: -2px;
+      filter: drop-shadow(0 0 8px #fbbf24) drop-shadow(0 0 14px #d97706);
+      z-index: 5;
+    }
+    .badge-style-zhuangyuan .badge-title {
+      background: linear-gradient(to bottom, #ffffff 0%, #fef08a 60%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 10px rgba(245, 158, 11, 0.9), 0 0 20px rgba(217, 119, 6, 0.8);
+      font-weight: 900 !important;
+      letter-spacing: 2px;
+      border-bottom: 2px solid rgba(254, 240, 138, 0.85);
+    }
 
-@keyframes crownCrownFloat {
-  0%, 100% {
-    transform: translateY(-50%) rotate(-15deg) scale(1);
-  }
-  50% {
-    transform: translateY(-60%) rotate(-10deg) scale(1.12);
-  }
-}
+    @keyframes bangyanGlow {
+      0%, 100% { box-shadow: 0 0 15px #38bdf8, 0 0 30px rgba(56, 189, 248, 0.8), 0 0 45px rgba(255, 255, 255, 0.5), inset 0 0 16px rgba(186, 230, 253, 0.7); border-color: #e0f2fe; }
+      50% { box-shadow: 0 0 25px #ffffff, 0 0 50px rgba(56, 189, 248, 1), 0 0 70px rgba(125, 211, 252, 0.9), inset 0 0 24px rgba(255, 255, 255, 0.95); border-color: #ffffff; }
+    }
+    @keyframes silverFloat {
+      0%, 100% { transform: translateY(-50%) scale(1); }
+      50% { transform: translateY(-58%) scale(1.12); }
+    }
+    .badge-style-bangyan {
+      background: linear-gradient(135deg, #020617 0%, #0f172a 45%, #1e3a8a 80%, #1d4ed8 100%) !important;
+      color: #ffffff !important;
+      border-radius: 12px;
+      border: 3.5px solid #e0f2fe;
+      animation: bangyanGlow 2.5s infinite alternate ease-in-out;
+      position: relative;
+      overflow: visible !important;
+    }
+    .badge-style-bangyan::before {
+      content: "🥈";
+      position: absolute;
+      left: -28px;
+      top: 50%;
+      font-size: 28px;
+      animation: silverFloat 3s infinite alternate ease-in-out;
+      filter: drop-shadow(0 0 6px #ffffff) drop-shadow(0 0 12px #38bdf8) drop-shadow(0 0 20px #0284c7);
+      z-index: 5;
+    }
+    .badge-style-bangyan::after {
+      content: "✨";
+      position: absolute;
+      right: -28px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 20px;
+      letter-spacing: -2px;
+      filter: drop-shadow(0 0 8px #38bdf8) drop-shadow(0 0 15px #ffffff);
+      z-index: 5;
+    }
+    .badge-style-bangyan .badge-title {
+      background: linear-gradient(to bottom, #ffffff 0%, #e0f2fe 60%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 10px rgba(56, 189, 248, 0.9), 0 0 20px rgba(2, 132, 199, 0.8);
+      font-weight: 900 !important;
+      letter-spacing: 2px;
+      border-bottom: 2px solid rgba(224, 242, 254, 0.85);
+    }
 
-.badge-style-zhuangyuan {
-  background: linear-gradient(135deg, #0f051d 0%, #3b0764 40%, #78350f 75%, #b45309 100%) !important;
-  color: #ffffff !important;
-  border-radius: 12px;
-  border: 3.5px solid #fef08a;
-  animation: zhuangyuanGlow 2.5s infinite alternate ease-in-out;
-  position: relative;
-  overflow: visible !important;
-}
-
-.badge-style-zhuangyuan::before {
-  content: "🥇";
-  position: absolute;
-  left: -28px;
-  top: -20%;
-  font-size: 30px;
-  animation: crownCrownFloat 3s infinite alternate ease-in-out;
-  filter: drop-shadow(0 0 6px #ffffff) drop-shadow(0 0 12px #fbbf24) drop-shadow(0 0 20px #f59e0b);
-  z-index: 5;
-}
-
-.badge-style-zhuangyuan::after {
-  content: "👑";
-  position: absolute;
-  right: -28px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 22px;
-  letter-spacing: -2px;
-  filter: drop-shadow(0 0 8px #fbbf24) drop-shadow(0 0 14px #d97706);
-  z-index: 5;
-}
-
-.badge-style-zhuangyuan .badge-title {
-  background: linear-gradient(to bottom, #ffffff 0%, #fef08a 60%, #f59e0b 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  text-shadow: 0 0 10px rgba(245, 158, 11, 0.9), 0 0 20px rgba(217, 119, 6, 0.8);
-  font-weight: 900 !important;
-  letter-spacing: 2px;
-  border-bottom: 2px solid rgba(254, 240, 138, 0.85);
-}
-
-/* 🥈 榜眼（第二名・冷光流銀與星光霓虹動態外框） */
-@keyframes bangyanGlow {
-  0%, 100% {
-    box-shadow: 
-      0 0 15px #38bdf8,
-      0 0 30px rgba(56, 189, 248, 0.8),
-      0 0 45px rgba(255, 255, 255, 0.5),
-      inset 0 0 16px rgba(186, 230, 253, 0.7);
-    border-color: #e0f2fe;
-  }
-  50% {
-    box-shadow: 
-      0 0 25px #ffffff,
-      0 0 50px rgba(56, 189, 248, 1),
-      0 0 70px rgba(125, 211, 252, 0.9),
-      inset 0 0 24px rgba(255, 255, 255, 0.95);
-    border-color: #ffffff;
-  }
-}
-
-@keyframes silverFloat {
-  0%, 100% {
-    transform: translateY(-50%) scale(1);
-  }
-  50% {
-    transform: translateY(-58%) scale(1.12);
-  }
-}
-
-.badge-style-bangyan {
-  background: linear-gradient(135deg, #020617 0%, #0f172a 45%, #1e3a8a 80%, #1d4ed8 100%) !important;
-  color: #ffffff !important;
-  border-radius: 12px;
-  border: 3.5px solid #e0f2fe;
-  animation: bangyanGlow 2.5s infinite alternate ease-in-out;
-  position: relative;
-  overflow: visible !important;
-}
-
-.badge-style-bangyan::before {
-  content: "🥈";
-  position: absolute;
-  left: -28px;
-  top: 50%;
-  font-size: 28px;
-  animation: silverFloat 3s infinite alternate ease-in-out;
-  filter: drop-shadow(0 0 6px #ffffff) drop-shadow(0 0 12px #38bdf8) drop-shadow(0 0 20px #0284c7);
-  z-index: 5;
-}
-
-.badge-style-bangyan::after {
-  content: "✨";
-  position: absolute;
-  right: -28px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 20px;
-  letter-spacing: -2px;
-  filter: drop-shadow(0 0 8px #38bdf8) drop-shadow(0 0 15px #ffffff);
-  z-index: 5;
-}
-
-.badge-style-bangyan .badge-title {
-  background: linear-gradient(to bottom, #ffffff 0%, #e0f2fe 60%, #38bdf8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  text-shadow: 0 0 10px rgba(56, 189, 248, 0.9), 0 0 20px rgba(2, 132, 199, 0.8);
-  font-weight: 900 !important;
-  letter-spacing: 2px;
-  border-bottom: 2px solid rgba(224, 242, 254, 0.85);
-}
-/* 🥉 探花（第三名・華麗赤銅與御耀紫焰動態外框） */
-@keyframes tanhuaGlow {
-  0%, 100% {
-    box-shadow: 
-      0 0 15px #f97316,
-      0 0 30px rgba(249, 115, 22, 0.85),
-      0 0 45px rgba(225, 29, 72, 0.5),
-      inset 0 0 16px rgba(253, 186, 116, 0.7);
-    border-color: #fdba74;
-  }
-  50% {
-    box-shadow: 
-      0 0 25px #ffedd5,
-      0 0 50px rgba(249, 115, 22, 1),
-      0 0 70px rgba(239, 68, 68, 0.9),
-      inset 0 0 24px rgba(255, 255, 255, 0.9);
-    border-color: #ffffff;
-  }
-}
-
-@keyframes bronzeFloat {
-  0%, 100% {
-    transform: translateY(-50%) scale(1);
-  }
-  50% {
-    transform: translateY(-58%) scale(1.12);
-  }
-}
-
-.badge-style-tanhua {
-  background: linear-gradient(135deg, #1e0538 0%, #4c1d95 45%, #7c2d12 80%, #c2410c 100%) !important;
-  color: #ffffff !important;
-  border-radius: 12px;
-  border: 3.5px solid #fdba74;
-  animation: tanhuaGlow 2.5s infinite alternate ease-in-out;
-  position: relative;
-  overflow: visible !important;
-}
-
-.badge-style-tanhua::before {
-  content: "🥉";
-  position: absolute;
-  left: -28px;
-  top: 50%;
-  font-size: 28px;
-  animation: bronzeFloat 3s infinite alternate ease-in-out;
-  filter: drop-shadow(0 0 6px #ffffff) drop-shadow(0 0 12px #f97316) drop-shadow(0 0 20px #c2410c);
-  z-index: 5;
-}
-
-.badge-style-tanhua::after {
-  content: "🌺";
-  position: absolute;
-  right: -28px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 20px;
-  letter-spacing: -2px;
-  filter: drop-shadow(0 0 8px #fb7185) drop-shadow(0 0 15px #f97316);
-  z-index: 5;
-}
-
-.badge-style-tanhua .badge-title {
-  background: linear-gradient(to bottom, #ffffff 0%, #ffedd5 60%, #fb923c 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  text-shadow: 0 0 10px rgba(249, 115, 22, 0.9), 0 0 20px rgba(194, 65, 12, 0.8);
-  font-weight: 900 !important;
-  letter-spacing: 2px;
-  border-bottom: 2px solid rgba(253, 186, 116, 0.85);
-}
+    @keyframes tanhuaGlow {
+      0%, 100% { box-shadow: 0 0 15px #f97316, 0 0 30px rgba(249, 115, 22, 0.85), 0 0 45px rgba(225, 29, 72, 0.5), inset 0 0 16px rgba(253, 186, 116, 0.7); border-color: #fdba74; }
+      50% { box-shadow: 0 0 25px #ffedd5, 0 0 50px rgba(249, 115, 22, 1), 0 0 70px rgba(239, 68, 68, 0.9), inset 0 0 24px rgba(255, 255, 255, 0.9); border-color: #ffffff; }
+    }
+    @keyframes bronzeFloat {
+      0%, 100% { transform: translateY(-50%) scale(1); }
+      50% { transform: translateY(-58%) scale(1.12); }
+    }
+    .badge-style-tanhua {
+      background: linear-gradient(135deg, #1e0538 0%, #4c1d95 45%, #7c2d12 80%, #c2410c 100%) !important;
+      color: #ffffff !important;
+      border-radius: 12px;
+      border: 3.5px solid #fdba74;
+      animation: tanhuaGlow 2.5s infinite alternate ease-in-out;
+      position: relative;
+      overflow: visible !important;
+    }
+    .badge-style-tanhua::before {
+      content: "🥉";
+      position: absolute;
+      left: -28px;
+      top: 50%;
+      font-size: 28px;
+      animation: bronzeFloat 3s infinite alternate ease-in-out;
+      filter: drop-shadow(0 0 6px #ffffff) drop-shadow(0 0 12px #f97316) drop-shadow(0 0 20px #c2410c);
+      z-index: 5;
+    }
+    .badge-style-tanhua::after {
+      content: "🌺";
+      position: absolute;
+      right: -28px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 20px;
+      letter-spacing: -2px;
+      filter: drop-shadow(0 0 8px #fb7185) drop-shadow(0 0 15px #f97316);
+      z-index: 5;
+    }
+    .badge-style-tanhua .badge-title {
+      background: linear-gradient(to bottom, #ffffff 0%, #ffedd5 60%, #fb923c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 10px rgba(249, 115, 22, 0.9), 0 0 20px rgba(194, 65, 12, 0.8);
+      font-weight: 900 !important;
+      letter-spacing: 2px;
+      border-bottom: 2px solid rgba(253, 186, 116, 0.85);
+    }
 
     .badge-style-broke {
       background: #f1f5f9 !important;
@@ -650,29 +579,9 @@
       position: relative;
       overflow: visible !important;
     }
-    .badge-style-broke::before {
-      content: "💸";
-      position: absolute;
-      left: -18px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 20px;
-      filter: grayscale(0.3);
-      z-index: 5;
-    }
-    .badge-style-broke::after {
-      content: "💸";
-      position: absolute;
-      right: -18px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 20px;
-      z-index: 5;
-    }
-    .badge-style-broke .badge-title {
-      color: #fca5a5 !important;
-      text-shadow: 0 1px 2px rgba(0,0,0,0.8);
-    }
+    .badge-style-broke::before { content: "💸"; position: absolute; left: -18px; top: 50%; transform: translateY(-50%); font-size: 20px; filter: grayscale(0.3); z-index: 5; }
+    .badge-style-broke::after { content: "💸"; position: absolute; right: -18px; top: 50%; transform: translateY(-50%); font-size: 20px; z-index: 5; }
+    .badge-style-broke .badge-title { color: #fca5a5 !important; text-shadow: 0 1px 2px rgba(0,0,0,0.8); }
 
     .badge-style-cybermecha {
       background: linear-gradient(135deg, #030712, #0f172a, #1e1b4b) !important;
@@ -683,340 +592,60 @@
       position: relative;
       overflow: visible !important;
     }
-    .badge-style-cybermecha::before {
-      content: "⚡[SYS]";
-      position: absolute;
-      top: -12px;
-      left: 6px;
-      font-size: 9px;
-      font-weight: 900;
-      color: #f43f5e;
-      background: #030712;
-      padding: 0 4px;
-      border: 1px solid #f43f5e;
-      letter-spacing: 1px;
-      z-index: 6;
-      box-shadow: 0 0 5px rgba(244, 63, 94, 0.8);
-    }
-    .badge-style-cybermecha::after {
-      content: "CORE//ON";
-      position: absolute;
-      bottom: -10px;
-      right: 6px;
-      font-size: 8px;
-      font-weight: 900;
-      color: #10b981;
-      background: #030712;
-      padding: 0 4px;
-      border: 1px solid #10b981;
-      letter-spacing: 1px;
-      z-index: 6;
-      box-shadow: 0 0 5px rgba(16, 185, 129, 0.8);
-    }
-    .badge-style-cybermecha .badge-title {
-      color: #f8fafc !important;
-      text-shadow: 0 0 8px rgba(6, 182, 212, 0.9), 0 0 15px rgba(59, 130, 246, 0.6);
-      letter-spacing: 1.5px;
-      border-bottom: 1.5px dashed rgba(6, 182, 212, 0.5);
-    }
+    .badge-style-cybermecha::before { content: "⚡[SYS]"; position: absolute; top: -12px; left: 6px; font-size: 9px; font-weight: 900; color: #f43f5e; background: #030712; padding: 0 4px; border: 1px solid #f43f5e; z-index: 6; }
+    .badge-style-cybermecha::after { content: "CORE//ON"; position: absolute; bottom: -10px; right: 6px; font-size: 8px; font-weight: 900; color: #10b981; background: #030712; padding: 0 4px; border: 1px solid #10b981; z-index: 6; }
+    .badge-style-cybermecha .badge-title { color: #f8fafc !important; text-shadow: 0 0 8px rgba(6, 182, 212, 0.9); border-bottom: 1.5px dashed rgba(6, 182, 212, 0.5); }
 
     .badge-style-quantum-math {
       background: linear-gradient(135deg, #0f172a, #1e1b4b, #2e1065) !important;
       color: #ffffff !important;
       border-radius: 12px;
       border: 3px solid #ffffff;
-      box-shadow: 
-        0 0 10px #38bdf8,
-        0 0 25px #a855f7,
-        0 0 45px rgba(168, 85, 247, 0.8),
-        inset 0 0 15px rgba(56, 189, 248, 0.5); 
+      box-shadow: 0 0 10px #38bdf8, 0 0 25px #a855f7, 0 0 45px rgba(168, 85, 247, 0.8), inset 0 0 15px rgba(56, 189, 248, 0.5); 
       position: relative;
       overflow: visible !important;
     }
-    .badge-style-quantum-math::before {
-      content: "꧁∞";
-      position: absolute;
-      left: -40px;
-      top: -15%;
-      transform: translateY(-50%);
-      font-size: 28px;
-      font-weight: 900;
-      color: #ffffff !important;
-      filter: drop-shadow(0 0 5px #38bdf8) drop-shadow(0 0 12px #c084fc) drop-shadow(0 0 22px #9333ea);
-      z-index: 5;
-    }
-    .badge-style-quantum-math::after {
-      content: "꧂";
-      position: absolute;
-      right: -40px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 28px;
-      font-weight: 900;
-      color: #ffffff !important;
-      letter-spacing: -1px;
-      filter: drop-shadow(0 0 5px #38bdf8) drop-shadow(0 0 12px #c084fc) drop-shadow(0 0 22px #9333ea);
-      z-index: 5;
-    }
-    .badge-style-quantum-math .badge-title {
-      color: #ffffff !important;
-      text-shadow: 
-        0 0 8px #38bdf8,
-        0 0 16px #c084fc,
-        0 0 28px #9333ea;
-      letter-spacing: 1px;
-      border-bottom: 2px solid rgba(192, 132, 252, 0.6);
-    }
+    .badge-style-quantum-math::before { content: "꧁∞"; position: absolute; left: -40px; top: -15%; transform: translateY(-50%); font-size: 28px; font-weight: 900; color: #ffffff !important; filter: drop-shadow(0 0 5px #38bdf8); z-index: 5; }
+    .badge-style-quantum-math::after { content: "꧂"; position: absolute; right: -40px; top: 50%; transform: translateY(-50%); font-size: 28px; font-weight: 900; color: #ffffff !important; z-index: 5; }
+    .badge-style-quantum-math .badge-title { color: #ffffff !important; text-shadow: 0 0 8px #38bdf8, 0 0 16px #c084fc; border-bottom: 2px solid rgba(192, 132, 252, 0.6); }
 
-    .badge-style-dragonboat {
-      background: linear-gradient(135deg, #064e3b, #047857, #059669) !important;
-      color: #fef08a !important;
-      border-radius: 12px;
-      border: 3px solid #facc15;
-      box-shadow: 0 0 18px rgba(250, 204, 21, 0.8), inset 0 0 8px rgba(254, 240, 138, 0.4);
-      position: relative;
-      overflow: visible !important;
-    }
-    .badge-style-dragonboat::before {
-      content: "🐲";
-      position: absolute;
-      left: -20px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 22px;
-      filter: drop-shadow(0 0 6px #facc15);
-      z-index: 5;
-    }
-    .badge-style-dragonboat::after {
-      content: "🥠";
-      position: absolute;
-      right: -20px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 22px;
-      filter: drop-shadow(0 0 6px #facc15);
-      z-index: 5;
-    }
+    .badge-style-dragonboat { background: linear-gradient(135deg, #064e3b, #047857, #059669) !important; color: #fef08a !important; border-radius: 12px; border: 3px solid #facc15; box-shadow: 0 0 18px rgba(250, 204, 21, 0.8); position: relative; overflow: visible !important; }
+    .badge-style-dragonboat::before { content: "🐲"; position: absolute; left: -20px; top: 50%; transform: translateY(-50%); font-size: 22px; z-index: 5; }
+    .badge-style-dragonboat::after { content: "🥠"; position: absolute; right: -20px; top: 50%; transform: translateY(-50%); font-size: 22px; z-index: 5; }
 
-    .badge-style-christmas {
-      background: linear-gradient(135deg, #7f1d1d, #991b1b, #14532d) !important;
-      color: #f8fafc !important;
-      border-radius: 12px;
-      border: 3px solid #34d399;
-      box-shadow: 0 0 18px rgba(52, 211, 153, 0.8), inset 0 0 8px rgba(255, 255, 255, 0.4);
-      position: relative;
-      overflow: visible !important;
-    }
-    .badge-style-christmas::before {
-      content: "🎄";
-      position: absolute;
-      left: -20px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 22px;
-      filter: drop-shadow(0 0 6px #34d399);
-      z-index: 5;
-    }
-    .badge-style-christmas::after {
-      content: "🎁";
-      position: absolute;
-      right: -20px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 22px;
-      filter: drop-shadow(0 0 6px #f87171);
-      z-index: 5;
-    }
+    .badge-style-christmas { background: linear-gradient(135deg, #7f1d1d, #991b1b, #14532d) !important; color: #f8fafc !important; border-radius: 12px; border: 3px solid #34d399; box-shadow: 0 0 18px rgba(52, 211, 153, 0.8); position: relative; overflow: visible !important; }
+    .badge-style-christmas::before { content: "🎄"; position: absolute; left: -20px; top: 50%; transform: translateY(-50%); font-size: 22px; z-index: 5; }
+    .badge-style-christmas::after { content: "🎁"; position: absolute; right: -20px; top: 50%; transform: translateY(-50%); font-size: 22px; z-index: 5; }
 
-    .badge-style-cny {
-      background: linear-gradient(135deg, #991b1b, #b91c1c, #dc2626) !important;
-      color: #fef08a !important;
-      border-radius: 12px;
-      border: 3px solid #facc15;
-      box-shadow: 0 0 20px rgba(250, 204, 21, 0.85), inset 0 0 10px rgba(254, 240, 138, 0.5);
-      position: relative;
-      overflow: visible !important;
-    }
-    .badge-style-cny::before {
-      content: "🧧";
-      position: absolute;
-      left: -20px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 22px;
-      filter: drop-shadow(0 0 6px #facc15);
-      z-index: 5;
-    }
-    .badge-style-cny::after {
-      content: "🍊";
-      position: absolute;
-      right: -20px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 22px;
-      filter: drop-shadow(0 0 6px #facc15);
-      z-index: 5;
-    }
+    .badge-style-cny { background: linear-gradient(135deg, #991b1b, #b91c1c, #dc2626) !important; color: #fef08a !important; border-radius: 12px; border: 3px solid #facc15; box-shadow: 0 0 20px rgba(250, 204, 21, 0.85); position: relative; overflow: visible !important; }
+    .badge-style-cny::before { content: "🧧"; position: absolute; left: -20px; top: 50%; transform: translateY(-50%); font-size: 22px; z-index: 5; }
+    .badge-style-cny::after { content: "🍊"; position: absolute; right: -20px; top: 50%; transform: translateY(-50%); font-size: 22px; z-index: 5; }
 
-    .badge-style-topone {
-      background: linear-gradient(135deg, #451a03, #78350f, #92400e) !important;
-      color: #fef3c7 !important;
-      border-radius: 12px;
-      border: 3.5px solid #fbbf24;
-      box-shadow: 0 0 22px rgba(251, 191, 36, 0.9), inset 0 0 10px rgba(254, 243, 199, 0.5);
-      position: relative;
-      overflow: visible !important;
-    }
-    .badge-style-topone::before {
-      content: "👑";
-      position: absolute;
-      left: -22px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 24px;
-      filter: drop-shadow(0 0 8px #fbbf24);
-      z-index: 5;
-    }
-    .badge-style-topone::after {
-      content: "🏆";
-      position: absolute;
-      right: -22px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 24px;
-      filter: drop-shadow(0 0 8px #fbbf24);
-      z-index: 5;
-    }
+    .badge-style-century { background: linear-gradient(135deg, #1e1b4b, #312e81, #4338ca) !important; color: #fef08a !important; border-radius: 12px; border: 3px solid #facc15; box-shadow: 0 0 20px rgba(250, 204, 21, 0.85); position: relative; overflow: visible !important; }
+    .badge-style-century::before { content: "💯"; position: absolute; left: -20px; top: -15%; transform: translateY(-50%) rotate(-20deg); font-size: 24px; background: #fff; border-radius: 30%; border: 2px solid #facc15; display: flex; align-items: center; justify-content: center; z-index: 5; }
+    .badge-style-century::after { content: "🚀"; position: absolute; right: -20px; top: 50%; transform: translateY(-50%); font-size: 22px; z-index: 5; }
 
-    .badge-style-century {
-      background: linear-gradient(135deg, #1e1b4b, #312e81, #4338ca) !important;
-      color: #fef08a !important;
-      border-radius: 12px;
-      border: 3px solid #facc15;
-      box-shadow: 0 0 20px rgba(250, 204, 21, 0.85), inset 0 0 10px rgba(254, 240, 138, 0.5);
-      position: relative;
-      overflow: visible !important;
-    }
-    .badge-style-century::before {
-      content: "💯";
-      position: absolute;
-      left: -20px;
-      top: -15%;
-      transform: translateY(-50%) rotate(-20deg);
-      font-size: 24px;
-      width: 30px;
-      height: 24px;
-      background: #ffffff;
-      border-radius: 30%;
-      border: 2px solid #facc15;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 10px rgba(250, 204, 21, 0.9);
-      z-index: 5;
-    }
-    .badge-style-century::after {
-      content: "🚀";
-      position: absolute;
-      right: -20px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 22px;
-      filter: drop-shadow(0 0 8px #facc15);
-      z-index: 5;
-    }
+    .badge-style-math { background: linear-gradient(135deg, #090d16, #1e1b4b) !important; color: #38bdf8 !important; border-radius: 10px; border: 2.5px solid #00f0ff; box-shadow: 0 0 16px rgba(0, 240, 255, 0.75); position: relative; overflow: visible !important; }
+    .badge-style-math::before { content: "➗"; position: absolute; left: -20px; top: 100%; transform: translateY(-50%); font-size: 20px; z-index: 5; }
+    .badge-style-math::after { content: "📐"; position: absolute; right: -18px; top: 0%; transform: translateY(-50%); font-size: 20px; z-index: 5; }
 
-    .badge-style-math {
-      background: linear-gradient(135deg, #090d16, #1e1b4b) !important;
-      color: #38bdf8 !important;
-      border-radius: 10px;
-      border: 2.5px solid #00f0ff;
-      box-shadow: 0 0 16px rgba(0, 240, 255, 0.75), inset 0 0 8px rgba(56, 189, 248, 0.4);
-      position: relative;
-      overflow: visible !important;
-    }
-    .badge-style-math::before {
-      content: "➗";
-      position: absolute;
-      left: -20px;
-      top: 100%;
-      transform: translateY(-50%);
-      width: 28px;
-      height: 28px;
-      filter: drop-shadow(0 0 6px #00f0ff);
-      z-index: 5;
-    }
-    .badge-style-math::after {
-      content: "📐";
-      position: absolute;
-      right: -18px;
-      top: 0%;
-      transform: translateY(-50%);
-      font-size: 20px;
-      filter: drop-shadow(0 0 6px #38bdf8);
-      z-index: 5;
-    }
+    .badge-style-language { background: linear-gradient(135deg, #062316, #113622) !important; color: #fef08a !important; border-radius: 10px; border: 2.5px solid #d4af37; box-shadow: 0 0 16px rgba(212, 175, 55, 0.7); position: relative; overflow: visible !important; }
+    .badge-style-language::before { content: "🖋️"; position: absolute; left: -18px; top: 50%; transform: translateY(-50%); font-size: 22px; z-index: 5; }
+    .badge-style-language::after { content: "📖"; position: absolute; right: -18px; top: 50%; transform: translateY(-50%); font-size: 22px; z-index: 5; }
 
-    .badge-style-language {
-      background: linear-gradient(135deg, #062316, #113622) !important;
-      color: #fef08a !important;
-      border-radius: 10px;
-      border: 2.5px solid #d4af37;
-      box-shadow: 0 0 16px rgba(212, 175, 55, 0.7), inset 0 0 8px rgba(254, 240, 138, 0.4);
-      position: relative;
-      overflow: visible !important;
-    }
-    .badge-style-language::before {
-      content: "🖋️";
-      position: absolute;
-      left: -18px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 22px;
-      filter: drop-shadow(0 0 6px #d4af37);
-      z-index: 5;
-    }
-    .badge-style-language::after {
-      content: "📖";
-      position: absolute;
-      right: -18px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 22px;
-      filter: drop-shadow(0 0 6px #d4af37);
-      z-index: 5;
-    }
+    .badge-style-social { background: linear-gradient(135deg, #451a03, #7c2d12) !important; color: #ffedd5 !important; border-radius: 10px; border: 2.5px solid #d97706; box-shadow: 0 0 16px rgba(217, 119, 6, 0.75); position: relative; overflow: visible !important; }
+    .badge-style-social::before { content: "🌐"; position: absolute; left: -18px; top: 50%; transform: translateY(-50%); font-size: 22px; z-index: 5; }
+    .badge-style-social::after { content: "🧭"; position: absolute; right: -18px; top: 50%; transform: translateY(-50%); font-size: 22px; z-index: 5; }
 
-    .badge-style-social {
-      background: linear-gradient(135deg, #451a03, #7c2d12) !important;
-      color: #ffedd5 !important;
-      border-radius: 10px;
-      border: 2.5px solid #d97706;
-      box-shadow: 0 0 16px rgba(217, 119, 6, 0.75), inset 0 0 8px rgba(255, 237, 213, 0.4);
-      position: relative;
-      overflow: visible !important;
-    }
-    .badge-style-social::before {
-      content: "🌐";
-      position: absolute;
-      left: -18px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 22px;
-      filter: drop-shadow(0 0 6px #d97706);
-      z-index: 5;
-    }
-    .badge-style-social::after {
-      content: "🧭";
-      position: absolute;
-      right: -18px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 22px;
-      filter: drop-shadow(0 0 6px #d97706);
-      z-index: 5;
-    }
+    .badge-style-baseball { background: linear-gradient(135deg, #0f172a, #1e3a8a) !important; color: #f8fafc !important; border-radius: 12px; border: 3px dashed #38bdf8; box-shadow: 0 0 22px rgba(56, 189, 248, 0.8); position: relative; overflow: visible !important; }
+    .badge-style-baseball::before { content: ""; position: absolute; left: -22px; top: -12px; width: 34px; height: 34px; background: transparent url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="%23ffffff" stroke="%2338bdf8" stroke-width="5"/><path d="M 28 15 C 42 35 42 65 28 85" fill="none" stroke="%23ef4444" stroke-width="7" stroke-linecap="round"/><path d="M 72 15 C 58 35 58 65 72 85" fill="none" stroke="%23ef4444" stroke-width="7" stroke-linecap="round"/></svg>') no-repeat center / 90% 90%; border-radius: 50%; z-index: 5; }
+    .badge-style-baseball::after { content: "🏆"; position: absolute; right: -20px; bottom: -12px; font-size: 26px; z-index: 5; }
 
+    .badge-style-trophy { background: linear-gradient(135deg, #451a03, #78350f, #92400e); color: #fef3c7; border-radius: 12px; border: 3px solid #fbbf24; box-shadow: 0 0 20px rgba(251, 191, 36, 0.8); position: relative; overflow: visible !important; }
+    .badge-style-trophy::before { content: "🏆"; position: absolute; left: -22px; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; background: #fff; border-radius: 50%; border: 2px solid #fbbf24; display: flex; align-items: center; justify-content: center; z-index: 5; }
+    .badge-style-trophy::after { content: "🏆"; position: absolute; right: -22px; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; background: #fff; border-radius: 50%; border: 2px solid #fbbf24; display: flex; align-items: center; justify-content: center; z-index: 5; }
+
+    /* 恢復的經典普通與特色造型樣式 */
     .badge-style-gold {
       background: linear-gradient(135deg, #ff416c, #ff4b2b);
       color: #ffffff;
@@ -1024,7 +653,6 @@
       border: 2px solid #ffe600;
       box-shadow: 0 0 10px rgba(255, 230, 0, 0.7), inset 0 1px 3px rgba(255,255,255,0.4);
     }
-
     .badge-style-cyber {
       background: #1e1e1e;
       color: #ffe600;
@@ -1032,7 +660,6 @@
       border: 2px solid #ffe600;
       box-shadow: 0 0 10px rgba(255, 230, 0, 0.6), inset 0 0 5px rgba(255, 230, 0, 0.4);
     }
-
     .badge-style-neon {
       background: #001f3f;
       color: #00f0ff;
@@ -1040,7 +667,6 @@
       border: 2px solid #00f0ff;
       box-shadow: 0 0 10px rgba(0, 240, 255, 0.7);
     }
-
     .badge-style-legend {
       background: #111111;
       color: #ffd700;
@@ -1050,22 +676,8 @@
       position: relative;
       overflow: visible !important;
     }
-    .badge-style-legend::before {
-      content: "✨";
-      position: absolute;
-      top: -10px;
-      left: -6px;
-      font-size: 12px;
-      filter: drop-shadow(0 0 3px #ffffff);
-    }
-    .badge-style-legend::after {
-      content: "⭐";
-      position: absolute;
-      bottom: -9px;
-      right: -6px;
-      font-size: 11px;
-      filter: drop-shadow(0 0 3px #ffffff);
-    }
+    .badge-style-legend::before { content: "✨"; position: absolute; top: -10px; left: -6px; font-size: 12px; }
+    .badge-style-legend::after { content: "⭐"; position: absolute; bottom: -9px; right: -6px; font-size: 11px; }
 
     .badge-style-forest {
       background: #1e4620;
@@ -1074,7 +686,6 @@
       border: 2px solid #76ff03;
       box-shadow: 0 0 10px rgba(118, 255, 3, 0.5);
     }
-
     .badge-style-angel {
       background: linear-gradient(135deg, #2b5876, #4e4376);
       color: #ffffff;
@@ -1085,28 +696,13 @@
       overflow: visible !important;
     }
     .badge-style-angel::before {
-      content: "";
-      position: absolute;
-      left: -20px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 18px;
-      height: 80%;
+      content: ""; position: absolute; left: -20px; top: 50%; transform: translateY(-50%); width: 18px; height: 80%;
       background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23ffffff"><path d="M12,2C6.5,2,2,6.5,2,12c0,3,1.3,5.7,3.4,7.6L4,21l3.5-1.1C9.1,20.6,10.5,21,12,21c5.5,0,10-4.5,10-10S17.5,2,12,2z"/></svg>') no-repeat center / contain;
-      filter: drop-shadow(0 0 4px rgba(255,255,255,0.9));
     }
     .badge-style-angel::after {
-      content: "";
-      position: absolute;
-      right: -20px;
-      top: 50%;
-      transform: translateY(-50%) scaleX(-1);
-      width: 18px;
-      height: 80%;
+      content: ""; position: absolute; right: -20px; top: 50%; transform: translateY(-50%) scaleX(-1); width: 18px; height: 80%;
       background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23ffffff"><path d="M12,2C6.5,2,2,6.5,2,12c0,3,1.3,5.7,3.4,7.6L4,21l3.5-1.1C9.1,20.6,10.5,21,12,21c5.5,0,10-4.5,10-10S17.5,2,12,2z"/></svg>') no-repeat center / contain;
-      filter: drop-shadow(0 0 4px rgba(255,255,255,0.9));
     }
-
     .badge-style-vines {
       background: linear-gradient(135deg, #134e5e, #71b280);
       color: #fceabb;
@@ -1116,183 +712,14 @@
       position: relative;
       overflow: visible !important;
     }
-    .badge-style-vines::before {
-      content: "🌱";
-      position: absolute;
-      left: -14px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 13px;
-    }
-    .badge-style-vines::after {
-      content: "🌿";
-      position: absolute;
-      right: -14px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 13px;
-    }
-
+    .badge-style-vines::before { content: "🌱"; position: absolute; left: -14px; top: 50%; transform: translateY(-50%); font-size: 13px; }
+    .badge-style-vines::after { content: "🌿"; position: absolute; right: -14px; top: 50%; transform: translateY(-50%); font-size: 13px; }
     .badge-style-lava {
       background: linear-gradient(135deg, #cb2d3e, #ef473a);
       color: #fff;
       border-radius: 8px;
       border: 2px solid #ffeb3b;
       box-shadow: 0 0 10px rgba(255, 87, 34, 0.8), inset 0 0 6px rgba(255, 235, 59, 0.5);
-    }
-
-    .badge-style-diamond {
-      background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
-      color: #ffd700;
-      filter: drop-shadow(0 1px 2px rgba(139, 69, 19, 0.6));
-      border-radius: 12px;
-      border: 2.5px solid #ffea75;
-      box-shadow: 0 0 14px rgba(255, 215, 0, 0.8), inset 0 0 8px rgba(255, 255, 255, 0.6);
-      position: relative;
-      overflow: visible !important;
-    }
-    .badge-style-diamond::before {
-      content: "💎💎💎💎";
-      position: absolute;
-      left: 0px;
-      top: 110%;
-      transform: translateY(-50%);
-      font-size: 15px;
-      filter: drop-shadow(0 0 4px #00ffff);
-    }
-    .badge-style-diamond::after {
-      content: "💫";
-      position: absolute;
-      right: -20px;
-      top: 5%;
-      transform: translateY(-50%);
-      font-size: 32px;
-      filter: drop-shadow(0 0 4px #00ffff);
-    }
-
-    .badge-style-midautumn {
-      background: linear-gradient(135deg, #3b071a, #110d2b);
-      color: #fef08a;
-      border-radius: 14px;
-      border: 3.5px solid;
-      border-image: linear-gradient(135deg, #fde047, #ca8a04, #eab308) 1;
-      box-shadow: 0 0 18px rgba(250, 204, 21, 0.85), inset 0 0 10px rgba(253, 224, 71, 0.5);
-      position: relative;
-      overflow: visible !important;
-    }
-    .badge-style-midautumn::before {
-      content: "🌕";
-      position: absolute;
-      top: -16px;
-      left: -12px;
-      font-size: 22px;
-      filter: drop-shadow(0 0 6px #fde047) drop-shadow(0 0 2px #ffffff);
-    }
-    .badge-style-midautumn::after {
-      content: "🥮";
-      position: absolute;
-      bottom: -14px;
-      right: -10px;
-      font-size: 17px;
-      filter: drop-shadow(0 0 5px #fde047);
-    }
-
-    .badge-style-trophy {
-      background: linear-gradient(135deg, #451a03, #78350f, #92400e);
-      color: #fef3c7;
-      border-radius: 12px;
-      border: 3px solid #fbbf24;
-      box-shadow: 0 0 20px rgba(251, 191, 36, 0.8), inset 0 0 10px rgba(254, 243, 199, 0.4);
-      position: relative;
-      overflow: visible !important;
-    }
-    .badge-style-trophy::before {
-      content: "🏆";
-      position: absolute;
-      left: -22px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 24px;
-      width: 36px;
-      height: 36px;
-      background: #ffffff;
-      border-radius: 50%;
-      border: 2px solid #fbbf24;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 10px rgba(251, 191, 36, 0.9);
-      z-index: 5;
-    }
-    .badge-style-trophy::after {
-      content: "🏆";
-      position: absolute;
-      right: -22px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 24px;
-      width: 36px;
-      height: 36px;
-      background: #ffffff;
-      border-radius: 50%;
-      border: 2px solid #fbbf24;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 10px rgba(251, 191, 36, 0.9);
-      z-index: 5;
-    }
-
-    .badge-style-baseball {
-      background: linear-gradient(135deg, #0f172a, #1e3a8a) !important;
-      color: #f8fafc !important;
-      border-radius: 12px;
-      border: 3px dashed #38bdf8;
-      box-shadow: 0 0 22px rgba(56, 189, 248, 0.8), inset 0 0 10px rgba(255, 255, 255, 0.3);
-      position: relative;
-      overflow: visible !important;
-    }
-    .badge-style-baseball::before {
-      content: "";
-      position: absolute;
-      left: -22px;
-      top: -12px;
-      width: 34px;
-      height: 34px;
-      background: transparent url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="%23ffffff" stroke="%2338bdf8" stroke-width="5"/><path d="M 28 15 C 42 35 42 65 28 85" fill="none" stroke="%23ef4444" stroke-width="7" stroke-linecap="round"/><path d="M 72 15 C 58 35 58 65 72 85" fill="none" stroke="%23ef4444" stroke-width="7" stroke-linecap="round"/></svg>') no-repeat center / 90% 90%;
-      border-radius: 50%;
-      filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.9));
-      z-index: 5;
-    }
-    .badge-style-baseball::after {
-      content: "🏆";
-      position: absolute;
-      right: -20px;
-      bottom: -12px;
-      font-size: 26px;
-      filter: drop-shadow(0 0 8px #f43f5e);
-      z-index: 5;
-    }
-    .badge-style-baseball .badge-title {
-      position: relative;
-    }
-    .badge-style-baseball .badge-title::before {
-      content: "⭐";
-      position: absolute;
-      top: -14px;
-      right: -10px;
-      font-size: 14px;
-      filter: drop-shadow(0 0 4px #ffeb3b);
-      z-index: 6;
-    }
-    .badge-style-baseball .badge-title::after {
-      content: "🏆";
-      position: absolute;
-      bottom: -16px;
-      left: -10px;
-      font-size: 14px;
-      filter: drop-shadow(0 0 4px #ffb300);
-      z-index: 6;
     }
     /* ========================================================= */
 
@@ -1302,14 +729,8 @@
       border-color: #34d399 !important;
       box-shadow: 0 0 14px rgba(16, 185, 129, 0.55);
     }
-    #present-tab .student-badge.status-submitted .badge-points {
-      background: rgba(0,0,0,0.15);
-      color: #ffffff;
-    }
-    #present-tab .student-badge.status-submitted .status-mark::after {
-      content: " ✓";
-      font-size: 0.85em;
-    }
+    #present-tab .student-badge.status-submitted .badge-points { background: rgba(0,0,0,0.15); color: #ffffff; }
+    #present-tab .student-badge.status-submitted .status-mark::after { content: " ✓"; font-size: 0.85em; }
 
     #present-tab .student-badge.status-incomplete {
       background: linear-gradient(135deg, #fbbf24, #f59e0b) !important;
@@ -1317,14 +738,8 @@
       border-color: #fde047 !important;
       box-shadow: 0 0 14px rgba(245, 158, 11, 0.55);
     }
-    #present-tab .student-badge.status-incomplete .badge-points {
-      background: rgba(0,0,0,0.15);
-      color: #78350f;
-    }
-    #present-tab .student-badge.status-incomplete .status-mark::after {
-      content: " ✏";
-      font-size: 0.75em;
-    }
+    #present-tab .student-badge.status-incomplete .badge-points { background: rgba(0,0,0,0.15); color: #78350f; }
+    #present-tab .student-badge.status-incomplete .status-mark::after { content: " ✏"; font-size: 0.75em; }
 
     #present-tab .student-badge.status-leave {
       background: linear-gradient(135deg, #64748b, #475569) !important;
@@ -1332,14 +747,8 @@
       border-color: #94a3b8 !important;
       box-shadow: 0 0 14px rgba(100, 116, 139, 0.55);
     }
-    #present-tab .student-badge.status-leave .badge-points {
-      background: rgba(0,0,0,0.15);
-      color: #ffffff;
-    }
-    #present-tab .student-badge.status-leave .status-mark::after {
-      content: " 假";
-      font-size: 0.75em;
-    }
+    #present-tab .student-badge.status-leave .badge-points { background: rgba(0,0,0,0.15); color: #ffffff; }
+    #present-tab .student-badge.status-leave .status-mark::after { content: " 假"; font-size: 0.75em; }
 
     .present-toolbar {
       display: flex;
@@ -1404,9 +813,7 @@
       font-weight: 700;
       transition: background-color 0.2s;
     }
-    .memo-lock-btn:hover {
-      background: #fde68a;
-    }
+    .memo-lock-btn:hover { background: #fde68a; }
     
     .memo-editor {
       flex: 1;
@@ -1428,16 +835,8 @@
       white-space: pre-wrap;
       box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
     }
-    .memo-editor:focus {
-      border-color: #f59e0b;
-      box-shadow: 0 0 8px rgba(245, 158, 11, 0.35);
-    }
-    .memo-editor.locked-memo {
-      background-color: #f8fafc;
-      color: #94a3b8;
-      border-color: #e2e8f0;
-      cursor: not-allowed;
-    }
+    .memo-editor:focus { border-color: #f59e0b; box-shadow: 0 0 8px rgba(245, 158, 11, 0.35); }
+    .memo-editor.locked-memo { background-color: #f8fafc; color: #94a3b8; border-color: #e2e8f0; cursor: not-allowed; }
 
     /* 頭銜管理分頁專用樣式 */
     .titles-top-bar {
@@ -1468,15 +867,8 @@
       box-shadow: var(--shadow-sm);
       transition: transform 0.2s;
     }
-    .title-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
-    }
-    .title-card-header {
-      font-weight: 700;
-      font-size: 14px;
-      color: var(--primary-color);
-    }
+    .title-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .title-card-header { font-weight: 700; font-size: 14px; color: var(--primary-color); }
     .title-input, .title-select {
       padding: 6px 8px;
       border: 1px solid #cbd5e1;
@@ -1486,11 +878,47 @@
       background: #f8fafc;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
-    .title-input:focus, .title-select:focus {
-      border-color: var(--primary-color);
-      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
-      outline: none;
+    .title-input:focus, .title-select:focus { border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15); outline: none; background: #fff; }
+
+    /* 快速加點數分頁專用樣式 */
+    .points-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 10px;
+      overflow-y: auto;
+      padding: 10px;
+      flex: 1;
+      background: #f8fafc;
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+    }
+    .point-card {
       background: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s;
+    }
+    .point-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .point-card-title { font-weight: 800; font-size: 14px; color: var(--text-main); }
+    .point-card-score { font-size: 18px; font-weight: 900; color: #d97706; }
+    .point-btn-group {
+      display: flex;
+      gap: 4px;
+      width: 100%;
+      justify-content: center;
+    }
+    .point-btn-group button {
+      flex: 1;
+      padding: 4px 0;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 6px;
     }
 
     /* 自定義密碼驗證彈跳視窗樣式 */
@@ -1539,6 +967,7 @@
 
   <div class="tab-bar">
     <button class="tab-btn active" onclick="switchTab('present')">📺 學生檢視頁面（作業與點數）</button>
+    <button class="tab-btn" onclick="switchTab('points')">⚡ 快速加點數</button>
     <button class="tab-btn" onclick="switchTab('titles')">👑 學生頭銜管理</button>
     <button class="tab-btn" onclick="switchTab('edit')">🛠️ 調整座位頁面</button>
   </div>
@@ -1581,13 +1010,27 @@
     </div>
   </div>
 
+  <!-- 快速加點數分頁 -->
+  <div id="points-tab" class="tab-content">
+    <div class="panel" style="flex: 1; display: flex; flex-direction: column;">
+      <h2>⚡ 課堂快速加扣點管理</h2>
+      <div class="titles-top-bar">
+        <div style="font-size: 13px; color: var(--text-muted);">
+          老師可直接點擊按鈕為各座號學生快速加減點數，系統將即時發送至雲端點數資料庫！
+        </div>
+        <button onclick="fetchPointsBalance()" style="background-color: #3b82f6; font-size: 13px; padding: 6px 14px;">🔄 重新整理點數</button>
+      </div>
+      <div class="points-grid" id="pointsGridContainer"></div>
+    </div>
+  </div>
+
   <!-- 頭銜管理分頁 -->
   <div id="titles-tab" class="tab-content">
     <div class="panel" style="flex: 1; display: flex; flex-direction: column;">
       <h2>👑 全班學生頭銜與外框樣式設定</h2>
       <div class="titles-top-bar">
         <div style="font-size: 13px; color: var(--text-muted);">
-          輸入每個座號的專屬頭銜，並可自由挑選「狀元、榜眼、探花」或各類精美外框！
+          輸入每個座號的專屬頭銜，並可自由挑選各種精美外框！
         </div>
         <button onclick="saveTitlesData()" style="background-color: #10b981; font-size: 13px; padding: 8px 16px; font-weight: 700;">💾 儲存所有頭銜設定</button>
       </div>
@@ -1630,7 +1073,7 @@
   <script>
     const ADMIN_PASSWORD = "235711131719";
     const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzmEtDDzHg9s8ippCkokKRlVrRZ1pNKWS2EdfgExMNmVtZQAPx9fcIB0YUZrP1PCzI-/exec";
-    const GAS_URL = "https://script.google.com/macros/s/AKfycbzqAgh-vtmH68CS2SkVC1-xbrACipw61Z4jMPKJHNXlpLRRQGmufk6N67D2oP9TsV9t/exec";
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbx8nSwWo92-mXGG99QLHZ9jr7t2d_BAnP0teszMt-8-jyQV9aHBYEG-eAUHS9TgE5Ug/exec";
     const TITLES_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzFTG-CCbJjpKKHJWFZxU8Own_pxXQMBaN9fS7x6OgrhDWuWm1LfJ9oU79p_pcR_Hjedw/exec";
 
     const totalStudents = 27; 
@@ -1659,7 +1102,6 @@
       return String(num).padStart(2, '0');
     }
 
-    // 自定義密碼驗證對話框（輸入時會顯示星號）
     function verifyPassword() {
       return new Promise((resolve) => {
         const overlay = document.createElement("div");
@@ -1702,9 +1144,7 @@
         document.getElementById("modalCancelBtn").addEventListener("click", handleCancel);
         
         inputEl.addEventListener("keydown", (e) => {
-          if (e.key === "Enter") {
-            handleSubmit();
-          }
+          if (e.key === "Enter") handleSubmit();
         });
       });
     }
@@ -1737,6 +1177,32 @@
         })
         .catch(err => {
           console.error("抓取點數資料失敗", err);
+        });
+    }
+
+    function adjustStudentPoints(seatNum, delta) {
+      if (!GAS_URL || GAS_URL.includes("請填入")) {
+        alert("尚未設定點數系統後端網址！");
+        return;
+      }
+
+      const current = state.pointsData[seatNum] !== undefined ? Number(state.pointsData[seatNum]) : 0;
+      state.pointsData[seatNum] = current + delta;
+      render();
+
+      fetch(`${GAS_URL}?action=addPoints&student=${seatNum}&delta=${delta}`)
+        .then(res => res.json())
+        .then(resData => {
+          if (resData && resData.newBalance !== undefined) {
+            state.pointsData[seatNum] = resData.newBalance;
+          } else {
+            fetchPointsBalance(); 
+          }
+          render();
+        })
+        .catch(err => {
+          console.error("更新點數失敗", err);
+          fetchPointsBalance();
         });
     }
 
@@ -1972,13 +1438,22 @@
         document.getElementById('present-tab').classList.add('active');
         initTodayDate();
         renderPresentView(); 
-      } else if (tabName === 'titles') {
+      } else if (tabName === 'points') {
         const isVerified = await verifyPassword();
         if (!isVerified) {
           switchTab('present');
           return;
         }
         document.querySelector('.tab-bar button:nth-child(2)').classList.add('active');
+        document.getElementById('points-tab').classList.add('active');
+        renderPointsManager();
+      } else if (tabName === 'titles') {
+        const isVerified = await verifyPassword();
+        if (!isVerified) {
+          switchTab('present');
+          return;
+        }
+        document.querySelector('.tab-bar button:nth-child(3)').classList.add('active');
         document.getElementById('titles-tab').classList.add('active');
         renderTitlesManager();
       } else if (tabName === 'edit') {
@@ -1987,7 +1462,7 @@
           switchTab('present'); 
           return;
         }
-        document.querySelector('.tab-bar button:nth-child(3)').classList.add('active');
+        document.querySelector('.tab-bar button:nth-child(4)').classList.add('active');
         document.getElementById('edit-tab').classList.add('active');
       }
     }
@@ -1997,6 +1472,58 @@
       renderSeats();
       renderPresentView();
       renderTitlesManager();
+      renderPointsManager();
+    }
+
+    function renderPointsManager() {
+      const container = document.getElementById("pointsGridContainer");
+      if (!container) return;
+      container.innerHTML = "";
+
+      for (let i = 1; i <= totalStudents; i++) {
+        const sNum = formatSeatNum(i);
+        const pts = state.pointsData[sNum] !== undefined ? state.pointsData[sNum] : 0;
+        const titleObj = state.titles[sNum];
+        const titleText = titleObj && titleObj.text ? titleObj.text : `${sNum} 號學生`;
+
+        const card = document.createElement("div");
+        card.className = "point-card";
+
+        const titleEl = document.createElement("div");
+        titleEl.className = "point-card-title";
+        titleEl.innerText = titleText;
+
+        const scoreEl = document.createElement("div");
+        scoreEl.className = "point-card-score";
+        scoreEl.innerText = `⭐ ${pts}`;
+
+        const btnGroup = document.createElement("div");
+        btnGroup.className = "point-btn-group";
+
+        const minusBtn = document.createElement("button");
+        minusBtn.style.backgroundColor = "#ef4444";
+        minusBtn.innerText = "-1";
+        minusBtn.onclick = () => adjustStudentPoints(sNum, -1);
+
+        const plus1Btn = document.createElement("button");
+        plus1Btn.style.backgroundColor = "#10b981";
+        plus1Btn.innerText = "+1";
+        plus1Btn.onclick = () => adjustStudentPoints(sNum, 1);
+
+        const plus5Btn = document.createElement("button");
+        plus5Btn.style.backgroundColor = "#3b82f6";
+        plus5Btn.innerText = "+5";
+        plus5Btn.onclick = () => adjustStudentPoints(sNum, 5);
+
+        btnGroup.appendChild(minusBtn);
+        btnGroup.appendChild(plus1Btn);
+        btnGroup.appendChild(plus5Btn);
+
+        card.appendChild(titleEl);
+        card.appendChild(scoreEl);
+        card.appendChild(btnGroup);
+        container.appendChild(card);
+      }
     }
 
     function renderTitlesManager() {
@@ -2024,8 +1551,6 @@
         { val: "badge-style-social", name: "🌐 社會人文風（大地暖棕、地球儀與古地圖指南針）" },
         { val: "badge-style-baseball", name: "⚾ 棒球英豪（深藍漸層、左上棒球右下球棒與星星獎座裝飾）" },
         { val: "badge-style-trophy", name: "🏆 冠軍獎盃（左右金獎盃）" },
-        { val: "badge-style-midautumn", name: "🌕 中秋限定（金屬立體大月亮）" },
-        { val: "badge-style-diamond", name: "💎 璀璨鑽石（周圍寶石裝飾）" },
         { val: "badge-style-gold", name: "🏆 尊爵紅金" },
         { val: "badge-style-cyber", name: "💻 酷炫方框（黃）" },
         { val: "badge-style-neon", name: "⚡ 霓虹科技（藍）" },
@@ -2285,15 +1810,10 @@
             if (status > 3) delete state.submissions[sNum];
             else state.submissions[sNum] = status;
             
-            if (status === 1) {
-              badge.className = "student-badge status-submitted";
-            } else if (status === 2) {
-              badge.className = "student-badge status-incomplete";
-            } else if (status === 3) {
-              badge.className = "student-badge status-leave";
-            } else {
-              badge.className = "student-badge";
-            }
+            if (status === 1) badge.className = "student-badge status-submitted";
+            else if (status === 2) badge.className = "student-badge status-incomplete";
+            else if (status === 3) badge.className = "student-badge status-leave";
+            else badge.className = "student-badge";
 
             saveData();
           });
@@ -2351,15 +1871,10 @@
               if (status > 3) delete state.submissions[sNum];
               else state.submissions[sNum] = status;
 
-              if (status === 1) {
-                badge.className = "student-badge status-submitted";
-              } else if (status === 2) {
-                badge.className = "student-badge status-incomplete";
-              } else if (status === 3) {
-                badge.className = "student-badge status-leave";
-              } else {
-                badge.className = "student-badge";
-              }
+              if (status === 1) badge.className = "student-badge status-submitted";
+              else if (status === 2) badge.className = "student-badge status-incomplete";
+              else if (status === 3) badge.className = "student-badge status-leave";
+              else badge.className = "student-badge";
 
               saveData();
             });
@@ -2468,7 +1983,7 @@
         if (i < gridSeats) {
             const coord = `${Math.floor(i / rows) + 1}-${i % rows + 1}`;
             if (disabledSeats.includes(coord)) continue;
-        }
+          }
         if (state.seats[i] && !state.seats[i].locked && state.seats[i].student !== null) {
           freeStudents.push(formatSeatNum(state.seats[i].student));
           state.seats[i].student = null;
