@@ -426,6 +426,75 @@
       text-align: center;
     }
 
+    /* 點數王：金光閃閃・金碧輝煌 */
+    @keyframes pointKingGlow {
+      0%, 100% {
+        box-shadow:
+          0 0 16px #facc15,
+          0 0 34px rgba(250, 204, 21, 0.9),
+          0 0 56px rgba(245, 158, 11, 0.7),
+          inset 0 0 18px rgba(254, 249, 195, 0.85);
+        border-color: #fef08a;
+      }
+      50% {
+        box-shadow:
+          0 0 28px #ffffff,
+          0 0 54px rgba(250, 204, 21, 1),
+          0 0 82px rgba(234, 179, 8, 0.9),
+          inset 0 0 26px rgba(255, 255, 255, 0.95);
+        border-color: #ffffff;
+      }
+    }
+    @keyframes pointKingFloatLeft {
+      0%, 100% { transform: translateY(-50%) rotate(-12deg) scale(1); }
+      50% { transform: translateY(-60%) rotate(-4deg) scale(1.14); }
+    }
+    @keyframes pointKingFloatRight {
+      0%, 100% { transform: translateY(-50%) rotate(12deg) scale(1); }
+      50% { transform: translateY(-40%) rotate(4deg) scale(1.14); }
+    }
+   .badge-style-pointking {
+      background: linear-gradient(135deg, #1a0d00 0%, #451a03 32%, #92400e 65%, #d97706 100%) !important;
+      color: #fef9c3 !important;
+      border-radius: 12px;
+      border: 3.5px solid #fef08a;
+      animation: pointKingGlow 2.2s infinite alternate ease-in-out;
+      position: relative;
+      overflow: visible !important;
+    }
+    .badge-style-pointking::before {
+      content: "👑";
+      position: absolute;
+      left: 15px;
+      top: -40%;
+      font-size: 28px;
+      animation: pointKingFloatLeft 2.6s infinite alternate ease-in-out;
+      filter: drop-shadow(0 0 8px #ffffff) drop-shadow(0 0 16px #facc15) drop-shadow(0 0 24px #eab308);
+      z-index: 5;
+    }
+    .badge-style-pointking::after {
+      content: "🪎";
+      position: absolute;
+      right: -28px;
+      top: 50%;
+      font-size: 26px;
+      animation: pointKingFloatRight 2.6s infinite alternate ease-in-out;
+      filter: drop-shadow(0 0 8px #fef08a) drop-shadow(0 0 16px #f59e0b);
+      z-index: 5;
+    }
+    .badge-style-pointking .badge-title {
+      background-image: linear-gradient(90deg, #ff3b30, #ff9500, #ffcc00, #34c759, #00c7be, #007aff, #af52de) !important;
+      -webkit-background-clip: text !important;
+      background-clip: text !important;
+      -webkit-text-fill-color: transparent !important;
+      color: transparent !important;
+      text-shadow: none !important;
+      filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.5));
+      font-weight: 900 !important;
+      letter-spacing: 2px;
+      border-bottom: 2px solid rgba(254, 240, 138, 0.9);
+    }
+
     @keyframes zhuangyuanGlow {
       0%, 100% { box-shadow: 0 0 15px #f59e0b, 0 0 30px rgba(251, 191, 36, 0.9), 0 0 45px rgba(245, 158, 11, 0.6), inset 0 0 18px rgba(254, 240, 138, 0.8); border-color: #fef08a; }
       50% { box-shadow: 0 0 25px #fbbf24, 0 0 50px rgba(245, 158, 11, 1), 0 0 70px rgba(251, 191, 36, 0.8), inset 0 0 25px rgba(255, 255, 255, 0.9); border-color: #ffffff; }
@@ -1560,6 +1629,7 @@
       container.innerHTML = "";
 
       const styleOptions = [
+        { val: "badge-style-pointking", name: "💰 點數王（金光閃閃・金碧輝煌皇家金幣風）" },
         { val: "badge-style-zhuangyuan", name: "👑 狀元（第一名・皇家金冠與亮金曜石漸層）" },
         { val: "badge-style-bangyan", name: "🥈 榜眼（第二名・璀璨流銀與極致霓虹光暈）" },
         { val: "badge-style-tanhua", name: "🥉 探花（第三名・華麗赤銅與繁花流光風）" },
@@ -1602,7 +1672,7 @@
         const input = document.createElement("input");
         input.type = "text";
         input.className = "title-input";
-        input.placeholder = "輸入頭銜（例如：狀元）";
+        input.placeholder = "輸入頭銜（例如：點數王）";
         input.value = state.titles[sNum].text || "";
 
         input.addEventListener("input", (e) => {
